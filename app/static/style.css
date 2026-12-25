@@ -1,0 +1,35 @@
+@font-face {
+    font-family: "BoldPixels";
+    src: url("/static/fonts/BoldPixels.ttf") format("truetype");
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 10px;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #c694eb;
+    font-size: 75px;
+    font-family: "BoldPixels";
+    margin-left: 50px;
+    margin-top: 30px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-left: 50px;
+    margin-top: 30px;
+}
