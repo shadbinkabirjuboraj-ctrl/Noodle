@@ -12,9 +12,21 @@
             <p>Deadline: {{ module.deadline }}</p>
         </div>
     {% endfor %}
+    <a href="/modules/create">
+        <button type="button">Add Module</button>
+    </a>
+    <form action="/auth/logout" method="POST">
+    <button type="submit">Logout</button>
+    </form>
 
 {% else %}
     <p>You haven't created any modules yet.</p>
+    <a href="/modules/create">
+        <button type="button">Add Module</button>
+    </a>
+   <form action="/auth/logout" method="POST">
+    <button type="submit">Logout</button>
+    </form>
 {% endif %}
 
 {% endblock %}
