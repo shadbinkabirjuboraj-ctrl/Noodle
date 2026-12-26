@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Create Module{% endblock %}
+{% block content %}
+
+<h1>Create Module</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="/modules/create" >
+
+    <label>Module Name</label>
+    <input type="text" name="name" required>
+
+    <label>Module Type</label>
+    <select name="module_type" required>
+    <option value="" disabled selected>Select module type</option>
+    <option value="individual">Individual</option>
+    <option value="group">Group</option>
+    <option value="mixed">Mixed</option>
+    </select>
+
+    <label>Deadline</label>
+    <input type="date" name="deadline" required>
+
+    <button type="submit">Create Module</button>
+
+</form>
+{% endblock %}
