@@ -1,0 +1,7 @@
+{% block title %}Modules{% endblock %}
+{% block content %}
+<p>Authenticated user: {{ msg }}</p>
+<form action="/auth/logout" method="POST">
+    <button type="submit">Logout</button>
+</form>
+{% endblock %}
