@@ -1,7 +1,20 @@
+{% extends "base.html" %}
 {% block title %}Modules{% endblock %}
 {% block content %}
-<p>Authenticated user: {{ msg }}</p>
-<form action="/auth/logout" method="POST">
-    <button type="submit">Logout</button>
-</form>
+
+<h1>My Modules</h1>
+{% if modules_list %}
+
+    {% for module in modules_list %}
+        <div>
+            <h3>{{ module.name }}</h3>
+            <p>Type: {{ module.module_type }}</p>
+            <p>Deadline: {{ module.deadline }}</p>
+        </div>
+    {% endfor %}
+
+{% else %}
+    <p>You haven't created any modules yet.</p>
+{% endif %}
+
 {% endblock %}

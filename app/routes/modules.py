@@ -8,11 +8,17 @@ templates = Jinja2Templates(directory="app/templete")
 @router.get("/modules")
 def modules(request: Request, auth_data=Depends(get_current_user)):
     client, user=auth_data
-    user_email = user.email
+    response = (
+        client.table("modules")
+        .select("*")
+        .eq("is_archived", False)
+        .execute()
+         )
+    module_list = response.data
     return templates.TemplateResponse(
         request=request,
         name="modules.html",
         context={
-            "msg": user_email
+            "module_list": module_list,
         }
     )
