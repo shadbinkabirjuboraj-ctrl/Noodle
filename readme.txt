@@ -25,3 +25,16 @@ Completed the phase 1 completely. now the website is on live ("https://noodle-wc
 
 now, will start working on frontpage. The account and Login system.
                 (3:28 PM, 25/12/2026)
+
+
+                    23/12/2026
+++++++++++++++++++++++++++++++********************
+Completed most of sign-up GET and POST. the database is also established through supabase. Awesome to be honest.
+web currently have:
+
+1. A database
+2. Sign up functionality with get and post
+3. Working "module" with user restrictions.
+
+Tomorrow will finish the login frontend page and probably rest of of sign in and login functions
+                (12:51 AM, 26/12/2026)
