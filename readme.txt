@@ -27,7 +27,7 @@ now, will start working on frontpage. The account and Login system.
                 (3:28 PM, 25/12/2026)
 
 
-                    23/12/2026
+                    26/12/2026
 ++++++++++++++++++++++++++++++********************
 Completed most of sign-up GET and POST. the database is also established through supabase. Awesome to be honest.
 web currently have:
@@ -38,3 +38,22 @@ web currently have:
 
 Tomorrow will finish the login frontend page and probably rest of of sign in and login functions
                 (12:51 AM, 26/12/2026)
+
+
+                    27/12/2026
+++++++++++++++++++++++++++++++********************
+Brain roited through meaningless search of a good wallpaper. successfully wasted 1.5 hours. But, still have implemented many things
+today.
+
+1. Completed login, logout, signin pages.
+2. Connected each HTML to the respective files.
+3. Created online address for each pages and tested through many attributes.
+4. Connected the supabase DATABASE to the Render and also to the auth.py from dependencies, now it stores the authorized user's info
+   directly to the database of supabase and can see and edit the file.
+
+currently stopped at step 6 of phase 2. My next objective is to complete the design first. Put some light on it. Already have created
+a flow using buttons so don't have to write manual address's anymore. the first one will take time but after that all could be done by
+1 to 2 hours max, even 40 mins.
+
+should be completed by monday. if not completed then I will move forward with phase 2, Design can wait
+                (12:30 AM, 27/12/2026)
