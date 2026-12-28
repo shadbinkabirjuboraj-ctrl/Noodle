@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 from app.dependencies.auth import get_current_user
 from datetime import date,datetime,time
 from zoneinfo import ZoneInfo
+from fastapi import HTTPException
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templete")
@@ -15,15 +16,27 @@ FOR get module page
 """
 @router.get("/modules")
 def modules(request: Request, auth_data=Depends(get_current_user)):
-    client, user=auth_data
+    client, user = auth_data
     response = (
         client.table("modules")
         .select("*")
         .eq("is_archived", False)
         .execute()
-         )
+    )
     module_list = response.data
-    print("Retrieved modules:", module_list)
+    # Convert deadlines to Europe/London
+    london_timezone = ZoneInfo("Europe/London")
+
+    for module in module_list:
+        deadline_datetime = datetime.fromisoformat(
+            module["deadline"]
+        )
+
+        module["deadline_display"] = (
+            deadline_datetime
+            .astimezone(london_timezone)
+            .strftime("%d %B %Y")
+        )
     return templates.TemplateResponse(
         request=request,
         name="modules.html",
@@ -49,6 +62,7 @@ def create_module_page(
 """
 FOR POST module create page
 """
+
 @router.post("/modules/create")
 def create_module(
     request: Request,
@@ -57,56 +71,78 @@ def create_module(
     deadline: str = Form(""),
     auth_data=Depends(get_current_user)
 ):
-    # Check the user's active module count
     client, user = auth_data
-    response = (
-        client.table("modules")
-        .select("id")
-        .eq("user_id", user.id)
-        .eq("is_archived", False)
-        .execute()
-    )
-    module_count = len(response.data)
-    if module_count >= 4:
-        return templates.TemplateResponse(
-            request=request,
-            name="create_modules.html",
-            context={
-                "error": "o oH Hold on Sherlock! Hold on. I don't have enough money to sustain more than 4 modules!"
-            },
-            status_code=400
-        )
 
-    # Validate required fields
+    # 1. Validate required fields
     name = name.strip()
+
     if not name or not module_type or not deadline:
         return templates.TemplateResponse(
             request=request,
             name="create_modules.html",
-            context={"error": "All fields are required."},
+            context={
+                "error": "All fields are required."
+            },
             status_code=400
         )
 
-    # Validate module type
+    # 2. Validate module type
     if module_type not in ["individual", "group", "mixed"]:
         return templates.TemplateResponse(
             request=request,
             name="create_modules.html",
-            context={"error": "Invalid module type."},
+            context={
+                "error": "Invalid module type."
+            },
             status_code=400
         )
 
+    # 3. Validate deadline format
     try:
-        # Convert submitted date into a London-aware datetime
         submitted_date = date.fromisoformat(deadline)
+
+    except ValueError:
+        return templates.TemplateResponse(
+            request=request,
+            name="create_modules.html",
+            context={
+                "error": "Invalid deadline. Please select a valid date."
+            },
+            status_code=400
+        )
+
+    # 4. Check active module count
+    try:
+        response = (
+            client.table("modules")
+            .select("id")
+            .eq("user_id", user.id)
+            .eq("is_archived", False)
+            .execute()
+        )
+
+        module_count = len(response.data)
+
+        if module_count >= 4:
+            return templates.TemplateResponse(
+                request=request,
+                name="create_modules.html",
+                context={
+                    "error": "You cannot have more than 4 active modules."
+                },
+                status_code=400
+            )
+
+        # 5. Convert deadline to London timezone
         london_timezone = ZoneInfo("Europe/London")
+
         deadline_datetime = datetime.combine(
             submitted_date,
             time.min,
             tzinfo=london_timezone
         )
 
-        # Insert module into Supabase
+        # 6. Insert module into Supabase
         client.table("modules").insert({
             "user_id": user.id,
             "name": name,
@@ -125,12 +161,13 @@ def create_module(
 
         return templates.TemplateResponse(
             request=request,
-            name="create_module.html",
+            name="create_modules.html",
             context={
                 "error": "Module creation failed. Please check your details and try again."
             },
             status_code=400
         )
+
 
 """
 FOR get module edt page
@@ -141,9 +178,8 @@ def edit_module_page(
     module_id: str,
     auth_data=Depends(get_current_user)
 ):
-    client, user = auth_data #collenting the client
-
-    # get an response with specific infos
+    client, user = auth_data
+    # Find the requested active module
     response = (
         client.table("modules")
         .select("*")
@@ -151,13 +187,17 @@ def edit_module_page(
         .eq("is_archived", False)
         .execute()
     )
-    if not response:
-        return RedirectResponse(
-            url="/modules",
-            status_code=303
+    # Return 404 if the module doesn't exist
+    # or the user doesn't have access to it
+    if not response.data:
+        raise HTTPException(
+            status_code=404,
+            detail="Module not found."
         )
-    module = response.data[0] # collected module name
-    london_timezone = ZoneInfo("Europe/London") # Data and stuffs
+    module = response.data[0]
+
+    # Convert deadline to Europe/London
+    london_timezone = ZoneInfo("Europe/London")
     deadline_datetime = datetime.fromisoformat(
         module["deadline"]
     )
@@ -167,8 +207,6 @@ def edit_module_page(
         .date()
         .isoformat()
     )
-
-    #Sends to edit_module.htmp to present
     return templates.TemplateResponse(
         request=request,
         name="edit_module.html",
@@ -202,9 +240,9 @@ def update_module(
     )
 
     if not response.data:
-        return RedirectResponse(
-            url="/modules",
-            status_code=303
+        raise HTTPException(
+            status_code=404,
+            detail="Module not found."
         )
 
     module = response.data[0]
