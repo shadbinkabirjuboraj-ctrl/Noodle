@@ -1,16 +1,23 @@
 {% extends "base.html" %}
 {% block title %}Home | Noodle{% endblock %}
-{% block link %} rel="stylesheet" href="/static/style_index.css" {% endblock %}
+{% block link %}
+rel="stylesheet" href="/static/style_index.css"
+{% endblock %}
 {% block content %}
-    <div class="card">
-    <h1>NOODLE</h1>
-    </div>
-    <span>Sourced for university of Greenwich. </span>
+<section class="section">
+    <div class="section-content">
+        <h1 class="title">NOODLE</h1>
+        <p class="description">
+            Sourced for University of Greenwich.<br>
+            Core functionalities still ongoing (￣︿￣)!
+        </p>
 
-    <a href="/auth/login">
-        <button type="button">Login</button>
-    </a>
-    <a href="/auth/signup">
-        <button type="button">Sign Up</button>
-    </a>
+        <div class="section-buttons">
+
+            <a href="/auth/login" class="btn">Login</a>
+            <a href="/auth/signup" class="btn">Sign Up</a>
+        </div>
+
+    </div>
+</section>
 {% endblock %}
