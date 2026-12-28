@@ -1,30 +1,34 @@
 {% extends "base.html" %}
-{% block title%}Noodle | Sign Up{% endblock %}
+{% block title%}Noodle | Login{% endblock %}
+{% block link %}rel="stylesheet" href="/static/style_signup.css"{% endblock %}
 {% block content %}
-    <h1>Create an account</h1>
+<section class="section">
+<div class="section-contents">
+    <h1>Sign Up</h1>
+
+        <form method="POST" action="/auth/register">
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                >
+            <br>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+            <br>
+            <button class="btn" type="submit">Sign Up</button>
+        </form>
     {% if error %}
-        <p>{{ error }}</p>
+    <p>{{ error }}</p>
     {% endif %}
-    {% if message %}
-        <p>{{ message }}</p>
-    {% endif %}
+</div>
+</section>
 
-    <form method="POST" action="/auth/register">
-        <label for="email">Email</label>
-        <input
-            type="email"
-            id="email"
-            name="email"
-            required
-        >
-        <label for="password">Password</label>
-        <input
-            type="password"
-            id="password"
-            name="password"
-            required
-        >
-        <button type="submit">Register</button>
-
-    </form>
 {% endblock %}
