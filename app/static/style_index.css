@@ -1,35 +1,41 @@
 @font-face {
-    font-family: "BoldPixels";
-    src: url("/static/fonts/BoldPixels.ttf") format("truetype");
+    font-family: "Cygnito Mono";
+    src: url("/static/fonts/Cygnito_Mono.otf") format("truetype");
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: white;
+    background-color: black;
     color: #333;
     margin: 0;
-    padding: 10px;
+
+    min-height: 100vh;
+
+    background-image: url("/static/images/index_bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 10px;
-    background-color: white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
-h1 {
-    color: #e86868;
-    font-size: 75px;
-    font-family: "BoldPixels";
+.card h1 {
     margin-left: 50px;
-    margin-top: 30px;
+    font-size: 100px;
+    font-family: "Cygnito Mono";
+    color: #cf0000;
 }
 
-p {
-    font-size: 15px;
-    line-height: 1.6;
+span{
+    font-family: "Cygnito Mono";
     margin-left: 50px;
-    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 30px;
+    color: white;
 }
