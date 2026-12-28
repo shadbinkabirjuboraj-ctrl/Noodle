@@ -1,10 +1,11 @@
+<!-- Generates module page and connects edit, delete module pages -->
+
 {% extends "base.html" %}
 {% block title %}Modules{% endblock %}
 {% block content %}
 
 <h1>My Modules</h1>
 {% if module_list %}
-
     {% for module in module_list %}
         <div>
             <h3>Module Name: {{ module.name }}</h3>
@@ -13,16 +14,21 @@
             <a href="/modules/{{ module.id }}/edit">
                 <button type="button">Edit</button>
             </a>
+            <form action="/modules/{{ module.id }}/archive" method="POST">
+            <button type="submit">Delete module</button>
+            </form>
         </div>
     {% endfor %}
+
     <a href="/modules/create">
         <button type="button">Add Module</button>
     </a>
+
     <form action="/auth/logout" method="POST">
     <button type="submit">Logout</button>
     </form>
 
-{% else %}
+    {% else %}
     <p>You haven't created any modules yet.</p>
     <a href="/modules/create">
         <button type="button">Add Module</button>

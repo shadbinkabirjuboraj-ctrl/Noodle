@@ -17,7 +17,9 @@ def login(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="login.html")
-
+"""
+checks credentials for login
+"""
 @router.post("/login")
 def login_user(request: Request, email : str = Form(), password : str = Form()):
     supabase_client = get_client()

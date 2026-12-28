@@ -1,3 +1,5 @@
+from urllib import request
+
 from fastapi import APIRouter, Depends, Request, Form
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -256,4 +258,34 @@ def update_module(
             "error": error
         },
         status_code=400
+    )
+
+"""
+Archives an active module
+"""
+@router.post("/modules/{module_id}/archive")
+def archive_module(
+        module_id: str,
+        auth_data=Depends(get_current_user)
+):
+    client, user = auth_data
+    response = (
+        client.table("modules")
+        .select("*")
+        .eq("id", module_id)
+        .eq("is_archived", False)
+        .execute()
+    )
+    if not response.data:
+        return RedirectResponse(
+            url="/modules",
+            status_code=303
+        )
+    client.table("modules").update({
+        "is_archived": True
+    }).eq("id", module_id).eq("is_archived", False).execute()
+
+    return RedirectResponse(
+        url="/modules",
+        status_code=303
     )
