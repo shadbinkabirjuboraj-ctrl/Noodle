@@ -162,8 +162,8 @@ Noodle/
 | Phase | Focus | Status |
 |---|---|---|
 | 1 | Application foundation | Completed |
-| 2 | Authentication and module management | In development / verification |
-| 3 | Document upload and extraction | Planned |
+| 2 | Authentication and module management | Completed |
+| 3 | Document upload and extraction | ongoing |
 | 4 | AI planning and progress tracking | Planned |
 | 5 | Security improvements and launch | Planned |
 
