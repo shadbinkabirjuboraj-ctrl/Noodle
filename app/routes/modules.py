@@ -40,6 +40,7 @@ def create_module_page(
     request: Request,
     auth_data=Depends(get_current_user)
 ):
+
     return templates.TemplateResponse(
         request=request,
         name="create_modules.html"
@@ -56,15 +57,32 @@ def create_module(
     deadline: str = Form(""),
     auth_data=Depends(get_current_user)
 ):
+    # Check the user's active module count
     client, user = auth_data
+    response = (
+        client.table("modules")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("is_archived", False)
+        .execute()
+    )
+    module_count = len(response.data)
+    if module_count >= 4:
+        return templates.TemplateResponse(
+            request=request,
+            name="create_modules.html",
+            context={
+                "error": "o oH Hold on Sherlock! Hold on. I don't have enough money to sustain more than 4 modules!"
+            },
+            status_code=400
+        )
 
     # Validate required fields
     name = name.strip()
-
     if not name or not module_type or not deadline:
         return templates.TemplateResponse(
             request=request,
-            name="create_module.html",
+            name="create_modules.html",
             context={"error": "All fields are required."},
             status_code=400
         )
@@ -73,7 +91,7 @@ def create_module(
     if module_type not in ["individual", "group", "mixed"]:
         return templates.TemplateResponse(
             request=request,
-            name="create_module.html",
+            name="create_modules.html",
             context={"error": "Invalid module type."},
             status_code=400
         )
