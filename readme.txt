@@ -57,3 +57,17 @@ a flow using buttons so don't have to write manual address's anymore. the first 
 
 should be completed by monday. if not completed then I will move forward with phase 2, Design can wait
                 (12:30 AM, 27/12/2026)
+
+                                  28/12/2026
+++++++++++++++++++++++++++++++********************
+Have a basic working design now. did not done much since i just came from 8 hours shift. But design now looking good and got to use enhancers for images.
+That was such a brilliant move but Ai looks bit slopy on complicated images.
+
+Upcoming plans:
+
+1. complete the basic design of Home page, then sign up, login page. I will design the module page after everything is final.
+2. I have some ideas about cool design and this time it's working.
+
+by tomorrow the web should have a decent design and interface, would try to use wvif or just copy some code clips from free source webs.
+
+                            (1:01 AM, 28/12/2026)
