@@ -109,14 +109,47 @@ python -m pytest -v
 ```text
 Noodle/
 ├── app/
+│   ├── __init__.py
 │   ├── main.py
 │   ├── config.py
+│   │
 │   ├── dependencies/
+│   │   ├── __init__.py
+│   │   └── auth.py
+│   │
 │   ├── integrations/
+│   │   ├── __init__.py
+│   │   └── supabase_client.py
+│   │
 │   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── authenticate.py
+│   │   └── modules.py
+│   │
 │   ├── static/
+│   │   ├── style_index.css
+│   │   ├── style_login.css
+│   │   ├── style_signup.css
+│   │   ├── fonts/
+│   │   │   ├── BoldPixels.ttf
+│   │   │   └── Cygnito_Mono.otf
+│   │   └── images/
+│   │       ├── index_bg.png
+│   │       ├── login_bg.jpg
+│   │       └── signup_bg.jpg
+│   │
 │   └── templete/
+│       ├── base.html
+│       ├── create_modules.html
+│       ├── edit_module.html
+│       ├── index.html
+│       ├── login.html
+│       ├── modules.html
+│       └── signup.html
+│
 ├── tests/
+│   └── test_app.py
+│
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
