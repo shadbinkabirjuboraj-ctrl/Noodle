@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit | Module{% endblock %}
+
+{% block content %}
+
+<h1>Edit Module</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+<form method="POST" action="/modules/{{ module.id }}/edit">
+
+    <!-- Name -->
+    <label>Module Name</label>
+    <input
+        type="text"
+        name="name"
+        value="{{ module.name }}"
+        required
+    >
+
+    <!-- Type -->
+    <label>Module Type</label>
+    <select name="module_type" required>
+        <option value="individual" {% if module.module_type == "individual" %}selected{% endif %}>Individual</option>
+        <option value="group" {% if module.module_type == "group" %}selected{% endif %}>Group</option>
+        <option value="mixed" {% if module.module_type == "mixed" %}selected{% endif %}>Mixed</option>
+    </select>
+
+    <!-- Date -->
+    <label>Deadline</label>
+    <input
+        type="date"
+        name="deadline"
+        value="{{ deadline_date }}"
+        required
+    >
+
+    <button type="submit">Save Changes</button>
+
+</form>
+
+{% endblock %}

@@ -10,6 +10,9 @@
             <h3>Module Name: {{ module.name }}</h3>
             <p>Type: {{ module.module_type }}</p>
             <p>Deadline: {{ module.deadline }}</p>
+            <a href="/modules/{{ module.id }}/edit">
+                <button type="button">Edit</button>
+            </a>
         </div>
     {% endfor %}
     <a href="/modules/create">
