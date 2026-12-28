@@ -58,7 +58,7 @@ a flow using buttons so don't have to write manual address's anymore. the first 
 should be completed by monday. if not completed then I will move forward with phase 2, Design can wait
                 (12:30 AM, 27/12/2026)
 
-                                  28/12/2026
+                    28/12/2026
 ++++++++++++++++++++++++++++++********************
 Have a basic working design now. did not done much since i just came from 8 hours shift. But design now looking good and got to use enhancers for images.
 That was such a brilliant move but Ai looks bit slopy on complicated images.
@@ -70,4 +70,21 @@ Upcoming plans:
 
 by tomorrow the web should have a decent design and interface, would try to use wvif or just copy some code clips from free source webs.
 
-                            (1:01 AM, 28/12/2026)
+                (1:01 AM, 28/12/2026)
+
+
+                    28/12/2026
+++++++++++++++++++++++++++++++********************
+went through a frenzly and I have completed my objective regardless. Now the website have a decent interface. I will enhance these significantly after finishing this part 1.
+
+Today:
+
+1. Implemented Login, Signup, Home html and css. all have more or less decent interface.
+2. Updated both POST and GET router in modules for .update function for each module.
+3. Updated both POST and GET router in modules for .archive (currently used for delete) for each module.
+4. Tested through pytest and also individual testing and all hase passed successfully.
+5. Tested the newly implemented SQL query and also the table data and all data are matched.
+
+Tomorrow after work I will start with concepts first and start phase 3.
+
+                (11:30 PM, 28/12/2026)
