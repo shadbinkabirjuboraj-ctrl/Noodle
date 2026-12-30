@@ -88,3 +88,15 @@ Today:
 Tomorrow after work I will start with concepts first and start phase 3.
 
                 (11:30 PM, 28/12/2026)
+
+
+                    30/12/2026
+++++++++++++++++++++++++++++++********************
+Not much today. Before going to work i found out the sources of the codeart that's been trending, Found some very good sources with proper code. What i learnt that rn the most efficient way
+to use it is by using ASCII. that's cool. I will probably use the text one as a front main name.
+
+1. Created a S3 bucket for storage. Added some requirements to the bucket like, type=PDF, access=PRIVATE, max-size= 10 MB.
+2. Added the policies so only rhe authenticated user's with their access token can access it.
+
+Tomorrow is my off cuz the shift changed, so i will implement the rest of the steps and so on. Didn't continue today cuz I could not understand the concepts properly
+                (12:48 AM, 28/12/2026)
