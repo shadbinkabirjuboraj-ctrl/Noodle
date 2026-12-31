@@ -99,4 +99,16 @@ to use it is by using ASCII. that's cool. I will probably use the text one as a 
 2. Added the policies so only rhe authenticated user's with their access token can access it.
 
 Tomorrow is my off cuz the shift changed, so i will implement the rest of the steps and so on. Didn't continue today cuz I could not understand the concepts properly
-                (12:48 AM, 28/12/2026)
+                (12:48 AM, 30/12/2026)
+
+
+
+                    30/12/2026
+++++++++++++++++++++++++++++++********************
+Had a rough day rough day. Did not had any work but still got a call. and it was fucked. Now the work:
+
+1. just revised the concepts and so on. No implementations this time. :'(
+
+I will implement the rest of the steps and so on. If, I don't have work
+
+                (12:45 AM, 31/12/2026)
