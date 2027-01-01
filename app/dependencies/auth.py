@@ -12,11 +12,10 @@ def get_current_user(request: Request):
             status_code=303,
             headers={"Location": "/auth/login"},
         )
-    client = get_client()
+    client = get_client(token)
     try:
         user_response = client.auth.get_user(token)
         user = user_response.user
-        client.postgrest.auth(token)
         return client, user
 
     except AuthError:

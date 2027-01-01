@@ -128,7 +128,7 @@ def create_module(
                 request=request,
                 name="create_modules.html",
                 context={
-                    "error": "You cannot have more than 4 active modules."
+                    "error": "Hold on sherlock! I can't sustain more than 4 modules"
                 },
                 status_code=400
             )
