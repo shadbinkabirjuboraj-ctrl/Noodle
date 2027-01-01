@@ -1,13 +1,13 @@
 from urllib import request
 
-from fastapi import APIRouter, Depends, Request, Form
+from fastapi import APIRouter, Depends, Request, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from app.dependencies.auth import get_current_user
+from app.integrations.dateformat import format_deadline
 from datetime import date,datetime,time
 from zoneinfo import ZoneInfo
-from fastapi import HTTPException
-
+from uuid import UUID
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templete")
 
@@ -28,14 +28,8 @@ def modules(request: Request, auth_data=Depends(get_current_user)):
     london_timezone = ZoneInfo("Europe/London")
 
     for module in module_list:
-        deadline_datetime = datetime.fromisoformat(
+        module["deadline_display"] = format_deadline(
             module["deadline"]
-        )
-
-        module["deadline_display"] = (
-            deadline_datetime
-            .astimezone(london_timezone)
-            .strftime("%d %B %Y")
         )
     return templates.TemplateResponse(
         request=request,
@@ -344,4 +338,34 @@ def archive_module(
     return RedirectResponse(
         url="/modules",
         status_code=303
+    )
+
+@router.get("/modules/{module_id}")
+def module_details(
+        request: Request,
+        module_id: UUID,
+        auth_data=Depends(get_current_user)
+):
+    client, user = auth_data            #Returns user specific data
+    response = (
+        client.table("modules")
+        .select("*")
+        .eq("id", str(module_id))
+        .eq("user_id", user.id)
+        .eq("is_archived", False)
+        .execute()
+    )
+    if not response.data:               #Checks the module existence
+        raise HTTPException(
+            status_code=404,
+            detail="Module not found."
+        )
+    module = response.data[0]
+    module["deadline_display"] = format_deadline(
+        module["deadline"]
+    )
+    return templates.TemplateResponse(
+        request=request,
+        name="module_detail.html",
+        context={"module": module},
     )

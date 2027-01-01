@@ -1,0 +1,43 @@
+<!-- Specific module interface using {module_id} -->
+
+{% extends "base.html" %}
+{% block title %} {{ module.name }} | Noodle {% endblock %}
+{% block content %}
+
+<h1>{{ module.name }}</h1>>
+<a href="/modules"> Back </a>
+
+<!-- OVERVIEW -->
+<section>
+    <h2>Overview</h2>
+
+    <p>Module name: {{ module.name }}</p>
+    <p>Module type: {{ module.module_type }}</p>
+    <p>Deadline: {{ module.deadline_display }}</p>
+
+    <a href="/modules/{{ module.id }}/edit">Edit Module</a>
+
+    <form action="/modules/{{ module.id }}/archive" method="POST">
+        <button type="submit">Delete Module</button>
+    </form>
+</section>
+
+<!-- DOCUMENTS -->
+<section>
+    <h2>Documents details</h2>
+    <p>No info yet</p>>
+</section>>
+
+<!-- EXTRACTED INFO -->
+<section>
+    <h2>Extracted details</h2>
+    <p>No info yet</p>>
+</section>>
+
+<!-- COURSEWORK PLAN (AI GENERATED) -->
+<section>
+    <h2>CW Plan</h2>
+    <p>No info yet</p>>
+</section>>
+
+{% endblock %}
