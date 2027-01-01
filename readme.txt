@@ -112,3 +112,14 @@ Had a rough day rough day. Did not had any work but still got a call. and it was
 I will implement the rest of the steps and so on. If, I don't have work
 
                 (12:45 AM, 31/12/2026)
+
+
+                    30/12/2026
+++++++++++++++++++++++++++++++********************
+Got a sudden call from work so could not do much. much still completed some after watching fireworks of new year.
+
+1. Implemented the authenticated user varification methods for s3 bucket. now it uses token for varified user instead if a general client.
+2. Updated the auth.py as well. now it uses the get_client(token) instead of just get_client().
+
+Hopefully i cant finish the rest tomorrow on god. task 1 completed.
+                (12:44 AM, 01/01/2027)
