@@ -127,8 +127,14 @@ Hopefully i cant finish the rest tomorrow on god. task 1 completed.
 
                     01/01/2027
 ++++++++++++++++++++++++++++++********************
+today I implemented quite heavy stuffs quickly.
 
+Today's menu:
 1. Implemented module clickable function. Now I can click on a module on /modules page and goes to /modules/{{ module_id }}. Which is only a html. will customize later
 2. Implemented module details page. it noe shows an universal deadline(ONLY DATE FOR SIMPLICITY) and has delete and back button using "<a>"
 3. Created 3 SQL tables for Document, Document page and extracted info. each of them are user authenticated and uses RDS policies as per reqs. All of them tested through 10 rounds of data.
-                (12:44 AM, 01/01/2027)
+4. Implemented the user document upload function. For now only pdf's can be uploaded. and it also displays on module card board.
+
+Will implement the extractions, rule based extractions, pasted extractions and delete option for files. This will effectively end phase 3 and can
+start AI implementations. For now, after completing phase 3, I will make the decision on whatever to upload other types of files or not.
+                (11:45 PM, 01/01/2027)
