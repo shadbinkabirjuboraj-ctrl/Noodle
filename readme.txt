@@ -123,3 +123,12 @@ Got a sudden call from work so could not do much. much still completed some afte
 
 Hopefully i cant finish the rest tomorrow on god. task 1 completed.
                 (12:44 AM, 01/01/2027)
+
+
+                    01/01/2027
+++++++++++++++++++++++++++++++********************
+
+1. Implemented module clickable function. Now I can click on a module on /modules page and goes to /modules/{{ module_id }}. Which is only a html. will customize later
+2. Implemented module details page. it noe shows an universal deadline(ONLY DATE FOR SIMPLICITY) and has delete and back button using "<a>"
+3. Created 3 SQL tables for Document, Document page and extracted info. each of them are user authenticated and uses RDS policies as per reqs. All of them tested through 10 rounds of data.
+                (12:44 AM, 01/01/2027)
