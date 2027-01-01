@@ -362,10 +362,32 @@ def module_details(
         )
     module = response.data[0]
     module["deadline_display"] = format_deadline(
-        module["deadline"]
+        module["deadline"])
+
+    documents_response = (
+        client.table("documents")
+        .select("id, title, category, status, created_at")
+        .eq("module_id", str(module_id))
+        .eq("user_id", user.id)
+        .order("created_at", desc=True)
+        .execute()
     )
+    documents = documents_response.data
+
+    documents_by_category = {}
+    for document in documents:
+        category = document["category"]
+
+        if category not in documents_by_category:
+            documents_by_category[category] = []
+
+        documents_by_category[category].append(document)
+
     return templates.TemplateResponse(
         request=request,
         name="module_detail.html",
-        context={"module": module},
+        context={
+            "module": module,
+            "documents_by_category": documents_by_category,
+        },
     )
