@@ -4,7 +4,7 @@
 {% block title %} {{ module.name }} | Noodle {% endblock %}
 {% block content %}
 
-<h1>{{ module.name }}</h1>>
+<h1>{{ module.name }}</h1>
 <a href="/modules"> Back </a>
 
 <!-- OVERVIEW -->
@@ -16,7 +16,6 @@
     <p>Deadline: {{ module.deadline_display }}</p>
 
     <a href="/modules/{{ module.id }}/edit">Edit Module</a>
-
     <form action="/modules/{{ module.id }}/archive" method="POST">
         <button type="submit">Delete Module</button>
     </form>
@@ -25,19 +24,79 @@
 <!-- DOCUMENTS -->
 <section>
     <h2>Documents details</h2>
-    <p>No info yet</p>>
-</section>>
+
+        <!-- File upload form -->
+        <form
+        action="/modules/{{ module.id }}/documents"
+        method="POST"
+        enctype="multipart/form-data"
+        >
+        <div>
+            <label for="document-file">Select PDF</label>
+            <input
+                type="file"
+                id="document-file"
+                name="file"
+                accept="application/pdf"
+                required
+            >
+        </div>
+        <div>
+            <label for="document-category">Document category</label>
+            <select
+                id="document-category"
+                name="category"
+                required
+            >
+                <option value="">Select category</option>
+                <option value="requirements">Requirements</option>
+                <option value="lecture">Lecture</option>
+                <option value="handbook">Handbook</option>
+                <option value="schedule">Schedule</option>
+                <option value="other">Other</option>
+                <option value="pasted" disabled>
+                    Pasted text
+                </option>
+            </select>
+        </div>
+
+        <button type="submit">Upload document</button>
+    </form>
+
+    <!-- Uploaded File -->
+    <div>
+        <h3>Uploaded documents</h3>
+        {% if documents_by_category %}
+            {% for category, category_documents in documents_by_category.items() %}
+
+                <div>
+                    <h4>{{ category|title }}</h4>
+                    {% for document in category_documents %}
+                        <div>
+                            <p><strong>{{ document.title }}</strong></p>
+                            <p>Category: {{ document.category|title }}</p>
+                            <p>Status: {{ document.status|title }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+
+            {% endfor %}
+        {% else %}
+            <p>No documents uploaded yet.</p>
+        {% endif %}
+    </div>
+</section>
 
 <!-- EXTRACTED INFO -->
 <section>
     <h2>Extracted details</h2>
-    <p>No info yet</p>>
+    <p>No info yet</p>
 </section>>
 
 <!-- COURSEWORK PLAN (AI GENERATED) -->
 <section>
     <h2>CW Plan</h2>
-    <p>No info yet</p>>
+    <p>No info yet</p>
 </section>>
 
 {% endblock %}
