@@ -4,6 +4,7 @@ from app.dependencies.auth import get_current_user
 from uuid import UUID, uuid4
 
 router = APIRouter()
+
 """
 For uploading file to SUPABASE
 """
@@ -76,11 +77,14 @@ def upload_document(
         }).execute()
 
 
-    except Exception:
+
+    except Exception as e:
         client.storage.from_("documents").remove([storage_path])
+        print("Document database error:", e)
+
         raise HTTPException(
             status_code=500,
-            detail="Document not found",
+            detail="Could not save document information.",
         )
 
     return RedirectResponse(
