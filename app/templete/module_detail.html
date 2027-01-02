@@ -26,11 +26,7 @@
     <h2>Documents details</h2>
 
         <!-- File upload form -->
-        <form
-        action="/modules/{{ module.id }}/documents"
-        method="POST"
-        enctype="multipart/form-data"
-        >
+        <form action="/modules/{{ module.id }}/documents" method="POST" enctype="multipart/form-data">
         <div>
             <label for="document-file">Select PDF</label>
             <input
@@ -63,6 +59,32 @@
         <button type="submit">Upload document</button>
     </form>
 
+    <!-- Pasted Text Upload -->
+    <h3>Paste Contents</h3>
+    <form action="/modules/{{ module.id }}/paste" method="POST">
+        <div>
+            <label for="paste-title">Document title</label>
+            <input
+                type="text"
+                id="paste-title"
+                name="title"
+                placeholder="Content title"
+                required
+            >
+        </div>
+        <div>
+            <label for="paste-content">Contents</label>
+            <textarea
+                id="paste-content"
+                name="content"
+                rows="8"
+                placeholder="Paste your Contents here(20,000 char)..."
+                required
+            ></textarea>
+        </div>
+        <button type="submit">Save instructions</button>
+    </form>
+
     <!-- Uploaded File -->
     <div>
         <h3>Uploaded documents</h3>
@@ -91,12 +113,12 @@
 <section>
     <h2>Extracted details</h2>
     <p>No info yet</p>
-</section>>
+</section>
 
 <!-- COURSEWORK PLAN (AI GENERATED) -->
 <section>
     <h2>CW Plan</h2>
     <p>No info yet</p>
-</section>>
+</section>
 
 {% endblock %}
