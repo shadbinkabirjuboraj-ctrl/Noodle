@@ -75,7 +75,8 @@ by tomorrow the web should have a decent design and interface, would try to use 
 
                     28/12/2026
 ++++++++++++++++++++++++++++++********************
-went through a frenzly and I have completed my objective regardless. Now the website have a decent interface. I will enhance these significantly after finishing this part 1.
+went through a frenzly and I have completed my objective regardless. Now the website have a decent interface. I will enhance these significantly after finishing
+this part 1.
 
 Today:
 
@@ -92,7 +93,8 @@ Tomorrow after work I will start with concepts first and start phase 3.
 
                     30/12/2026
 ++++++++++++++++++++++++++++++********************
-Not much today. Before going to work i found out the sources of the codeart that's been trending, Found some very good sources with proper code. What i learnt that rn the most efficient way
+Not much today. Before going to work i found out the sources of the codeart that's been trending, Found some very good sources with proper code. What i learnt that
+rn the most efficient way
 to use it is by using ASCII. that's cool. I will probably use the text one as a front main name.
 
 1. Created a S3 bucket for storage. Added some requirements to the bucket like, type=PDF, access=PRIVATE, max-size= 10 MB.
@@ -132,9 +134,26 @@ today I implemented quite heavy stuffs quickly.
 Today's menu:
 1. Implemented module clickable function. Now I can click on a module on /modules page and goes to /modules/{{ module_id }}. Which is only a html. will customize later
 2. Implemented module details page. it noe shows an universal deadline(ONLY DATE FOR SIMPLICITY) and has delete and back button using "<a>"
-3. Created 3 SQL tables for Document, Document page and extracted info. each of them are user authenticated and uses RDS policies as per reqs. All of them tested through 10 rounds of data.
+3. Created 3 SQL tables for Document, Document page and extracted info. each of them are user authenticated and uses RDS policies as per reqs. All of them tested through
+   10 rounds of data.
 4. Implemented the user document upload function. For now only pdf's can be uploaded. and it also displays on module card board.
 
 Will implement the extractions, rule based extractions, pasted extractions and delete option for files. This will effectively end phase 3 and can
 start AI implementations. For now, after completing phase 3, I will make the decision on whatever to upload other types of files or not.
                 (11:45 PM, 01/01/2027)
+
+
+                    02/01/2027
+++++++++++++++++++++++++++++++********************
+Today I had some few leads. Accidentally started the extraction process before I could connect the PDF extraction pipline to documents_pages SQL. but now all sorted and
+today:
+
+1. Implemented PDF extractors. Now when I upload a pdf it's whole page get extracted page by page and extracted texts stored in a in document_pages SQL.
+2. The pdf extracts has limit. max 20,000 char | max 200 title char and so on.
+3. Then implemented The Rule Based Extractors. It basically extracts specific parts of the texts. Like the sorting chunks from Omega but basic python logic without
+   any agents. They extracts the dates, deadlines, requirements, module type etc. Also identify the invalid files (A scan image as a PDF) and flag it(I still store
+   them in S3 bucket).
+
+Tomorrow I have morning shift so no more implementations today but tomorrow we will have The Rule Base Extraction fully implemented. At this pace I can complete this
+base foundation by the end of the month and I plan to invest 2 weeks learning and developing the frontend as well(Not to deep tbh).
+                (20:33 PM, 02/01/2027)
