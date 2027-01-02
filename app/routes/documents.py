@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends, Request, Form, HTTPException,File, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException,File, UploadFile
 from fastapi.responses import RedirectResponse
 from app.dependencies.auth import get_current_user
+from app.services.pdf import extract_pdf_pages
 from uuid import UUID, uuid4
 
 router = APIRouter()
@@ -10,7 +11,6 @@ For uploading file to SUPABASE
 """
 @router.post("/modules/{module_id}/documents")
 def upload_document(
-        request: Request,
         module_id: UUID,
         file: UploadFile = File(...),
         category: str = Form(...),
@@ -44,9 +44,9 @@ def upload_document(
             detail="Module not found",
         )
 
-    MAX_FILE_SIZE = 10 * 1024 * 1024        # File size limits
-    file_content = file.file.read(MAX_FILE_SIZE + 1)
-    if len(file_content) > MAX_FILE_SIZE:   # Over Sized files
+    max_file_size = 10 * 1024 * 1024        # File size limits
+    file_content = file.file.read(max_file_size + 1)
+    if len(file_content) > max_file_size:   # Over Sized files
         raise HTTPException(
             status_code=400,
             detail="File too FAT!!(Limit is 10MB)",
@@ -67,7 +67,7 @@ def upload_document(
     )
     document_title = file.filename or "Untitled document"
     try:
-        client.table("documents").insert({
+        document_response = client.table("documents").insert({
             "user_id": user.id,
             "module_id": str(module_id),
             "category": category,
@@ -76,16 +76,88 @@ def upload_document(
             "status": "uploaded",             # Change Status here
         }).execute()
 
+        if not document_response.data:
+            raise ValueError("Document record was not returned.")
 
+        document_id = document_response.data[0]["id"]
 
     except Exception as e:
-        client.storage.from_("documents").remove([storage_path])
         print("Document database error:", e)
+        try:
+            client.storage.from_("documents").remove([storage_path])
+        except Exception as cleanup_error:
+            print("Storage cleanup error:", cleanup_error)
 
         raise HTTPException(
             status_code=500,
             detail="Could not save document information.",
         )
+    # Extract PDF pages
+    try:
+        document_pages = extract_pdf_pages(file_content)
+
+        pages_to_save = []
+
+        has_usable_text = False
+
+        for page in document_pages:
+            page_content = page["content"]
+
+            if page_content.strip():
+                has_usable_text = True
+
+            pages_to_save.append({
+                "user_id": user.id,
+                "document_id": document_id,
+                "page_number": page["page_number"],
+                "content": page_content,
+            })
+
+        # Save all extracted pages
+        if pages_to_save:
+            client.table("document_pages").insert(
+                pages_to_save
+            ).execute()
+
+        # Update status only after successful page insertion
+        if has_usable_text:
+            final_status = "ready"
+        else:
+            final_status = "no_text"
+
+        client.table("documents").update({
+            "status": final_status
+        }).eq(
+            "id", document_id
+        ).eq(
+            "user_id", user.id
+        ).execute()
+    except Exception as e:
+        print("PDF processing error:", e)
+
+        # Remove incomplete page records
+        try:
+            client.table("document_pages").delete().eq(
+                "document_id", document_id
+            ).eq(
+                "user_id", user.id
+            ).execute()
+
+        except Exception as cleanup_error:
+            print("Page cleanup error:", cleanup_error)
+
+        # Mark document as failed
+        try:
+            client.table("documents").update({
+                "status": "failed"
+            }).eq(
+                "id", document_id
+            ).eq(
+                "user_id", user.id
+            ).execute()
+
+        except Exception as status_error:
+            print("Status update error:", status_error)
 
     return RedirectResponse(
         url=f"/modules/{module_id}",
@@ -152,7 +224,7 @@ def paste_document(
             })
             .execute())
 
-    except Exception as e:
+    except Exception:
         raise HTTPException(
             status_code=500,
             detail="Could not save document information.",
